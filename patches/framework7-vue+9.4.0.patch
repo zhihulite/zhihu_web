@@ -1,15 +1,3 @@
-diff --git a/node_modules/framework7-vue/components/chip.js b/node_modules/framework7-vue/components/chip.js
-index a957036..a90a6af 100644
---- a/node_modules/framework7-vue/components/chip.js
-+++ b/node_modules/framework7-vue/components/chip.js
-@@ -51,6 +51,7 @@ export default {
-   }) {
-     const elRef = ref(null);
-     const onDeleteClick = event => {
-+      event.stopPropagation();
-       emit('delete', event);
-     };
-     useTooltip(elRef, props);
 diff --git a/node_modules/framework7-vue/components/page-content.js b/node_modules/framework7-vue/components/page-content.js
 index 8739df8..26000a6 100644
 --- a/node_modules/framework7-vue/components/page-content.js
@@ -68,10 +56,10 @@ index 8739df8..26000a6 100644
        });
      });
 diff --git a/node_modules/framework7-vue/components/page.js b/node_modules/framework7-vue/components/page.js
-index f6ad822..72f8a88 100644
+index e2f876a..243f1f8 100644
 --- a/node_modules/framework7-vue/components/page.js
 +++ b/node_modules/framework7-vue/components/page.js
-@@ -318,12 +318,12 @@ export default {
+@@ -327,12 +327,12 @@ export default {
          hideToolbarOnScroll: props.hideToolbarOnScroll,
          messagesContent: props.messagesContent || hasMessages,
          loginScreen: props.loginScreen,
@@ -138,21 +126,8 @@ index 5f47a9a..cf26409 100644
                if (initialRoute && initialRoute.route && initialRoute.route.keepAlive) {
                  initialRoute.route.keepAliveData = {
                    pageEl: initialPage.el
-diff --git a/node_modules/framework7-vue/framework7-vue.js b/node_modules/framework7-vue/framework7-vue.js
-index 7b6958a..7e42008 100644
---- a/node_modules/framework7-vue/framework7-vue.js
-+++ b/node_modules/framework7-vue/framework7-vue.js
-@@ -7,7 +7,7 @@
-  *
-  * Released under the MIT License
-  *
-- * Released on: May 27, 2026
-+ * Released on: June 2, 2026
-  */
- import Framework7Vue from './shared/plugin.js';
- import { f7, f7ready, theme } from './shared/f7.js';
 diff --git a/node_modules/framework7-vue/shared/components-router.js b/node_modules/framework7-vue/shared/components-router.js
-index d4c61df..b0850f9 100644
+index e51b1ff..516c244 100644
 --- a/node_modules/framework7-vue/shared/components-router.js
 +++ b/node_modules/framework7-vue/shared/components-router.js
 @@ -50,6 +50,7 @@ export default {
@@ -165,7 +140,7 @@ index d4c61df..b0850f9 100644
          const childrenAfter = getChildrenArray(el);
 @@ -57,6 +58,7 @@ export default {
          f7events.off('viewRouterDidUpdate', onDidUpdate);
-         const pageEl = el.children[el.children.length - 1];
+         const pageEl = childrenAfter.find(child => child.classList.contains('page') && !childrenBefore.includes(child)) || el.children[el.children.length - 1];
          pageData.el = pageEl;
 +        if (routeId) pageEl.routeId = routeId;
          resolve(pageEl);

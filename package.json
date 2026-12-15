@@ -14,19 +14,19 @@
   },
   "dependencies": {
     "crypto-js": "^4.2.0",
-    "framework7": "9.0.5",
+    "framework7": "9.4.0",
     "framework7-icons": "^5.0.5",
-    "framework7-vue": "9.0.5",
-    "html2canvas-pro": "^2.0.4",
+    "framework7-vue": "9.4.0",
+    "html2canvas-pro": "^2.6.6",
     "material-icons": "^1.13.14",
-    "swiper": "^12.2.0",
-    "vue": "^3.5.35"
+    "swiper": "^14.5.0",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.7",
+    "@vitejs/plugin-vue": "^6.1.1",
     "cpy-cli": "^7.0.0",
     "patch-package": "^8.0.1",
-    "vite": "^8.0.16",
+    "vite": "^8.4.4",
     "workbox-cli": "^7.4.1"
   },
   "browserslist": [

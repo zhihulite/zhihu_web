@@ -100,7 +100,7 @@ index d1d3017..3d2697b 100644
        element.addEventListener('scroll', element.f7InfiniteScrollHandler);
      });
 diff --git a/node_modules/framework7/components/pull-to-refresh/pull-to-refresh-class.js b/node_modules/framework7/components/pull-to-refresh/pull-to-refresh-class.js
-index 6ab723b..0ec5ca8 100644
+index fe3a9c1..bdf8fa1 100644
 --- a/node_modules/framework7/components/pull-to-refresh/pull-to-refresh-class.js
 +++ b/node_modules/framework7/components/pull-to-refresh/pull-to-refresh-class.js
 @@ -4,10 +4,11 @@ import Framework7Class from '../../shared/class.js';
@@ -184,45 +184,10 @@ index 116058e..e8c10da 100644
        highlightWidth = `${$activeLink[0].offsetWidth}px`;
        highlightTranslate = `${$activeLink[0].offsetLeft}px`;
      } else {
-diff --git a/node_modules/framework7/framework7-bundle.esm.js b/node_modules/framework7/framework7-bundle.esm.js
-index 2f9ea39..79febb5 100644
---- a/node_modules/framework7/framework7-bundle.esm.js
-+++ b/node_modules/framework7/framework7-bundle.esm.js
-@@ -7,7 +7,7 @@
-  *
-  * Released under the MIT License
-  *
-- * Released on: May 27, 2026
-+ * Released on: June 2, 2026
-  */
- 
- import $ from './shared/dom7.js';
-diff --git a/node_modules/framework7/framework7-lite-bundle.esm.js b/node_modules/framework7/framework7-lite-bundle.esm.js
-index 4b7b6aa..ab4d108 100644
---- a/node_modules/framework7/framework7-lite-bundle.esm.js
-+++ b/node_modules/framework7/framework7-lite-bundle.esm.js
-@@ -7,7 +7,7 @@
-  *
-  * Released under the MIT License
-  *
-- * Released on: May 27, 2026
-+ * Released on: June 2, 2026
-  */
- 
- import $ from './shared/dom7.js';
 diff --git a/node_modules/framework7/framework7-lite.esm.js b/node_modules/framework7/framework7-lite.esm.js
-index 6c6af64..fb5286b 100644
+index c734f25..3568492 100644
 --- a/node_modules/framework7/framework7-lite.esm.js
 +++ b/node_modules/framework7/framework7-lite.esm.js
-@@ -7,7 +7,7 @@
-  *
-  * Released under the MIT License
-  *
-- * Released on: May 27, 2026
-+ * Released on: June 2, 2026
-  */
- 
- import $ from './shared/dom7.js';
 @@ -33,6 +33,11 @@ import Subnavbar from './components/subnavbar/subnavbar.js';
  import TouchRipple from './components/touch-ripple/touch-ripple.js';
  import TouchHighlight from './components/touch-highlight/touch-highlight.js';
@@ -276,18 +241,9 @@ index 0000000..81f2b64
 +export default Framework7;
 \ No newline at end of file
 diff --git a/node_modules/framework7/framework7.esm.js b/node_modules/framework7/framework7.esm.js
-index e8a363c..6dc0fe1 100644
+index 8c4f702..1250f1c 100644
 --- a/node_modules/framework7/framework7.esm.js
 +++ b/node_modules/framework7/framework7.esm.js
-@@ -7,7 +7,7 @@
-  *
-  * Released under the MIT License
-  *
-- * Released on: May 27, 2026
-+ * Released on: June 2, 2026
-  */
- 
- import $ from './shared/dom7.js';
 @@ -36,7 +36,12 @@ import TouchRipple from './components/touch-ripple/touch-ripple.js';
  import TouchHighlight from './components/touch-highlight/touch-highlight.js';
  import Modal from './components/modal/modal.js';
@@ -388,10 +344,10 @@ index f4e2d91..d9a0ea0 100644
          force: true,
          props: router.propsHistory[router.propsHistory.length - 2] || {}
 diff --git a/node_modules/framework7/modules/router/component-loader.js b/node_modules/framework7/modules/router/component-loader.js
-index a88b1f3..3128684 100644
+index e1cc1e0..0b5860c 100644
 --- a/node_modules/framework7/modules/router/component-loader.js
 +++ b/node_modules/framework7/modules/router/component-loader.js
-@@ -107,11 +107,13 @@ export default {
+@@ -112,11 +112,13 @@ export default {
          if (options.componentOptions && options.componentOptions.root) {
            componentRoot = options.componentOptions.root;
          }
@@ -406,7 +362,7 @@ index a88b1f3..3128684 100644
          }).catch(err => {
            reject(err);
 diff --git a/node_modules/framework7/modules/router/router-class.js b/node_modules/framework7/modules/router/router-class.js
-index e9a63b4..aaa84cc 100644
+index 360f25d..d2677c8 100644
 --- a/node_modules/framework7/modules/router/router-class.js
 +++ b/node_modules/framework7/modules/router/router-class.js
 @@ -184,10 +184,15 @@ class Router extends Framework7Class {
