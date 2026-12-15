@@ -69,7 +69,6 @@ function generateZhihuSignature(apiVersion, udid, backupDeviceId, deviceInfo, cl
   } else {
     signatureBase = `${clientId}${apiVersion}${deviceInfo}${udid}${timestamp}`
   }
-  signatureBase = '13552app_build=21210&app_ticket=fetch+empty&app_version=10.12.0&bt_ck=1&bundle_id=com.zhihu.android&cp_ct=8&cp_fq=3000000&cp_tp=0&cp_us=35&d_n=Pixel9&fr_mem=154&fr_st=57000&latitude=0&longitude=0&mcc=cn&nt_st=1&oaid=228BACA61B39B3F2949C3E2A065FAD46&ph_br=Google&ph_md=Pixel+9&ph_os=Android+15&ph_sn=unknown&pre_install=undefined&pvd_nm=%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8&tt_mem=507&tt_st=124000&tz_of=28800&zx_expired=01769316411'
   const hash = CryptoJS.HmacSHA1(signatureBase, secretKey)
   return hash.toString(CryptoJS.enc.Hex)
 }
@@ -164,10 +163,6 @@ async function getZstInternal(laesDecryptZst, authorization, udid = '', zst82 = 
 
 export async function requestGuestCredential() {
   const laes = getLAESInstance()
-  const LAESEncrypt = laes.createEncryptor(
-    '541a3a5896fbefd351917c8251328a236a7efbf27d0fad8283ef59ef07aa386dbb2b1fcbba167135d575877ba0205a02f0aac2d31957bc7f028ed5888d4bbe69ed6768efc15ab703dc0f406b301845a0a64cf3c427c82870053bd7ba6721649c3a9aca8c3c31710a6be5ce71e4686842732d9314d6898cc3fdca075db46d1ccf3a7f9b20615f4a303c5235bd02c5cdc791eb123b9d9f7e72e954de3bcbf7d314064a1eced78d13679d040dd4080640d18c37bbde',
-    [102, 48, 53, 53, 49, 56, 53, 54, 97, 97, 53, 55, 53, 102, 97, 97]
-  )
   const LAESDecryptZst = laes.createDecryptor(
     '77e8887a0ac9d3cf70842988a86ac2ad1d3548f611e6f04901114f9016bb16703c4d9409ab4faea557ea2620be0260192300dda0bf2ce816955aa8731ebc8f3075f8776071db7903b58e4a9ce0cecb61701c04790229e39139a03e66f3a94b0f593b3635671a3744a4403f0e5a90fd90336bb4151fbdcd81cab5e44f0779516df90de17ad5c9e1089a9dd63534cc40280dd77733884e71dec6ebcaa4e4376f2473ed6393c3dff6cdf1613d7047b42223e5d552a1',
     '18df3016faf4869c'
@@ -185,8 +180,7 @@ export async function requestGuestCredential() {
     'dd49a835-56e7-4a0f-95b5-efd51ea5397f'
   )
 
-  const postdata = LAESEncrypt(signature)
-
+  // init/udid_guest 的 body 必须是未加密的 deviceInfo，签名只放在 x-req-signature 请求头
   const headers = {
     'X-REQ-TS': timestamp,
     'x-app-id': appID,
@@ -197,12 +191,17 @@ export async function requestGuestCredential() {
     'x-api-version': '3.0.93',
     'x-app-version': appVersion,
     'x-app-za': x_app_za,
+    'x-app-bundleid': appBundle,
+    'x-app-flavor': 'play',
+    'x-app-build': 'release',
+    'x-network-type': 'WiFi',
+    'Accept-Encoding': 'br,gzip',
     'Content-Type': 'application/x-www-form-urlencoded',
     'Authorization': 'oauth 8d5227e0aaaa4797a763ac64e0c3b8',
     'Cookie': ' '
   }
 
-  const data = await rawHttp.post('https://api.zhihu.com/api/account/prod/init/udid_guest', postdata, {
+  const data = await rawHttp.post('https://api.zhihu.com/api/account/prod/init/udid_guest', deviceInfo, {
     headers
   })
 
