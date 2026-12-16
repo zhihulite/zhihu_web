@@ -382,6 +382,26 @@ test('游客凭证到期前直接复用，到期后必须重新引导', async ()
     seedLogin();
 });
 
+test('登录态刷新令牌失败：不重试原请求，直接要求重新登录', async () => {
+    resetGM();
+    resetF7Calls();
+    let meHits = 0;
+    // 刷新请求自身失败（服务端故障），不是偶发网络抖动被当作成功
+    fakeGM.routes.push({ test: (c) => c.url.includes('prod/sign_in'), respond: () => ({ status: 500, body: {} }) });
+    fakeGM.routes.push({
+        test: (c) => c.url.includes('/me'),
+        respond: () => { meHits += 1; return { status: 401, body: {} }; },
+    });
+
+    await assert.rejects(() => $http.get('https://api.zhihu.com/me'));
+    assert.equal(callsTo('prod/sign_in').length, 1, '只刷一次令牌');
+    assert.equal(meHits, 1, '刷新失败后不再拿旧令牌重试原请求');
+    assert.equal(tokenManager.getAccessToken(), null, '凭证应作废');
+    assert.match(lastModal().text, /请重新登录/, '应弹出要求重新登录的对话框');
+    await lastModal().invoke();
+    seedLogin();
+});
+
 test('刷新接口自身撞 401 不再套一层重建：不与在等的作业互等，并给出失效提示', async () => {
     resetGM();
     resetF7Calls();

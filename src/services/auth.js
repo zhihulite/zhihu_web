@@ -325,12 +325,16 @@ export async function tryRefreshToken(forceRefresh = false) {
     if (tokenManager.shouldRefresh() || forceRefresh) {
         try {
             await refreshAccessToken();
+            return true;
         } catch (e) {
             console.error('Failed to refresh token:', e);
             // 只有服务端明确拒绝才作废凭证；网络抖动、超时留着还能用的旧令牌
             if (e?.status >= 400 && e?.status < 500) tokenManager.clear();
+            // 401 被动刷新失败要上报给请求层，由它判定凭证失效并要求重新登录
+            if (forceRefresh) return false;
         }
     }
+    return true;
 }
 
 // 凭证重建单点：并发请求共用同一次重建，避免各自刷新的批次互相抹掉新令牌
@@ -340,11 +344,12 @@ export function rebuildCredential() {
     if (!credentialJob) {
         credentialJob = (async () => {
             if (isLogin()) {
-                await tryRefreshToken(true);
-                return;
+                const refreshed = await tryRefreshToken(true);
+                return { ok: refreshed, guest: false };
             }
             const { ensureGuestCredential } = await import('@/services/zhihu/guest.js');
             await ensureGuestCredential(true);
+            return { ok: true, guest: true };
         })().finally(() => { credentialJob = null; });
     }
     return credentialJob;

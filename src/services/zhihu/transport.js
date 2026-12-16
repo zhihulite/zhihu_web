@@ -22,6 +22,19 @@ let blockedTipAt = 0;
 // 凭证失效提示闩：并发请求共用一次重建与一条提示，确认重建后释放
 let authLostNotified = false;
 
+// 登录态刷新令牌失败：凭证作废并弹登录框要求重新登录，不回落游客、不重试原请求
+function requireReLogin() {
+    if (authLostNotified) return;
+    authLostNotified = true;
+    try { tokenManager.clear(); } catch (e) { /* 清理失败不影响提示 */ }
+    f7.toast.show({ text: '登录状态已失效，请重新登录' });
+    f7.dialog.alert('登录状态已失效，请重新登录', '提示', async () => {
+        const { requestLogin } = await import('@/core/login-dialog.js');
+        requestLogin();
+        authLostNotified = false;
+    });
+}
+
 // GM 既不回调 onload 也不回调 onerror 时 Promise 永不 settle，列表会一直转圈
 const REQUEST_TIMEOUT_MS = 30000;
 
@@ -205,12 +218,19 @@ async function checkedUnifiedFetch(url, options = {}) {
 				hasRetried401 = true;
 				wasLoginBeforeRebuild = tokenManager.isLogin();
 				// 登录态刷令牌、游客态重取凭证，共用这同一个重建入口
+				let rebuild;
 				try {
-					await rebuildCredential();
+					rebuild = await rebuildCredential();
 				} catch (e) {
 					console.error('凭证重建失败', e);
+					rebuild = null;
 				}
-				// 凭证可能已换新，重试前按当前状态重装请求；沿用这份旧快照等于再撞一次 401
+				// 登录态下刷新令牌失败：视作登录失效，要求重新登录，不再拿旧令牌重试原请求
+				if (wasLoginBeforeRebuild && rebuild && rebuild.ok === false) {
+					requireReLogin();
+					throw Object.assign(new Error(describeHttpStatus(401)), { status: 401, notified: true });
+				}
+				// 其余情况（刷新成功 / 游客重取凭证）按新凭证重装请求头再重试一次
 				if (typeof options.assemble === 'function') Object.assign(options, options.assemble());
 				continue;
 			}
