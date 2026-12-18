@@ -1,34 +1,66 @@
 <!doctype html>
-<html lang="cn">
+<html lang="zh-CN">
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: content:">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
-
-  <meta name="theme-color" content="#fff">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="msapplication-tap-highlight" content="no">
-  <title>Zyphron</title>
-
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" href="icons/favicon.png">
-  <link rel="manifest" href="/zhihu_web/assets/manifest-BbTq9cUs.json">
-  <script type="module" crossorigin src="/zhihu_web/assets/index-BXU0vWzl.js"></script>
-  <link rel="modulepreload" crossorigin href="/zhihu_web/assets/vue.runtime.esm-bundler-DzsrA7GI.js">
-  <link rel="modulepreload" crossorigin href="/zhihu_web/assets/http-f6gFc2_w.js">
-  <link rel="modulepreload" crossorigin href="/zhihu_web/assets/login-dialog-BgSTIRTJ.js">
-  <link rel="modulepreload" crossorigin href="/zhihu_web/assets/userManager-TGceW1xI.js">
-  <link rel="stylesheet" crossorigin href="/zhihu_web/assets/index-BufdS5sq.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="5;url=https://github.com/zhihulite/zhihu_web">
+  <meta name="robots" content="noindex">
+  <title>ZhiHu_Web</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #fff;
+      --text: #2c3e50;
+      --sub: #7f8c8d;
+      --accent: #0084ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --card: #1e1e1e; --text: #ecf0f1; --sub: #bdc3c7; }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      line-height: 1.7;
+    }
+    h1 { font-size: 1.3rem; margin-bottom: 1rem; }
+    p { font-size: 0.95rem; color: var(--sub); margin-bottom: 0.75rem; }
+    a { color: var(--accent); }
+    .count { color: var(--text); }
+  </style>
 </head>
 
 <body>
-  <div id="app"></div>
+  <main class="card">
+    <h1>ZhiHu_Web</h1>
+    <p>本仓库不提供在线预览。项目较早开发，如需预览请到项目页面按说明自行打包。</p>
+    <p>即将跳转到项目页面，<span class="count">5</span> 秒后自动跳转。</p>
+    <p>若未跳转，请<a href="https://github.com/zhihulite/zhihu_web">点击这里</a>。</p>
+  </main>
+  <script>
+    var el = document.querySelector('.count');
+    var n = 5;
+    var timer = setInterval(function () {
+      n -= 1;
+      if (el) el.textContent = n;
+      if (n <= 0) clearInterval(timer);
+    }, 1000);
+  </script>
 </body>
 
 </html>
